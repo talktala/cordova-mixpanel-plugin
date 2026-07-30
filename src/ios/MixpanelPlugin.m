@@ -111,6 +111,11 @@
     NSString* token = [arguments objectAtIndex:0];
 
     Mixpanel* mixpanelInstance = [Mixpanel sharedInstanceWithToken:token];
+    NSString* apiHost = self.commandDelegate.settings[@"mixpanelapihost"];
+    if (apiHost.length > 0) {
+        [mixpanelInstance setServerURL:apiHost];
+    }
+    [mixpanelInstance setUseIPAddressForGeoLocation:NO];
     [mixpanelInstance setFlushInterval:60];
 
     pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK];
