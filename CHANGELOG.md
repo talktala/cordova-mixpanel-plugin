@@ -1,6 +1,12 @@
 Changelog
 =========
 
+### Unreleased (talktala fork) MEMBER-8951
+
+- update ios lib from 4.1.5 to 5.0.10. v5 removes all `/decide` requests (no more GET `/decide` on app activation).
+- iOS `init` now reads `trackAutomaticEvents` (4th arg of `mixpanel.init`, default `true`) and calls `sharedInstanceWithToken:trackAutomaticEvents:`.
+- drop `ios_wathckit_removal.patch`: no longer needed, WatchKit code in 5.x is guarded by `TARGET_OS_WATCH`.
+
 ### 5.1.0 2022-08-16
 
 fix [issue #135](https://github.com/samzilverberg/cordova-mixpanel-plugin/issues/135) Support mixpanel.group API

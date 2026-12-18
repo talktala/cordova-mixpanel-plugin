@@ -1,10 +1,10 @@
 
 #/bin/bash
 
-# set -e
+set -e
 set -v
 
-VERSION="4.1.5"
+VERSION="5.0.10"
 ZIPFILE="v$VERSION.zip"
 pwd=$(pwd)
 echo $pwd
@@ -14,16 +14,16 @@ if [[ $pwd != *"/src/ios" ]]; then
 fi
 
 # download mixpanel-iphone code and copy over src, keeping the needed LICENSE
-curl -Ls https://github.com/mixpanel/mixpanel-iphone/archive/$ZIPFILE -O $ZIPFILE
+curl -fLs https://github.com/mixpanel/mixpanel-iphone/archive/$ZIPFILE -o $ZIPFILE
 unzip $ZIPFILE
 rm -f $ZIPFILE
 mv Mixpanel Mixpanel_bak
 mv mixpanel-iphone-$VERSION/Sources ./Mixpanel
 mv Mixpanel_bak/LICENSE Mixpanel/
+# v5 sources ship duplicate public headers (Include/) and a SwiftPM privacy manifest dir; the plugin only needs the flat files
+rm -rf Mixpanel/Include Mixpanel/Mixpanel
+rm -rf Mixpanel_bak
 rm -rf mixpanel-iphone-$VERSION
 
 # next steps: git add Mixpanel dir. 
 # if any files are newely added or deleted then run "assetsHelper.js" and copy the output to plugin.xml as needed
-
-# cd ../../
-# git apply src/ios/ios_wathckit_removal.patch 
