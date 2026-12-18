@@ -10,7 +10,7 @@
 #import "SessionMetadata.h"
 #import "MixpanelType.h"
 #import "MixpanelPersistence.h"
-#include <TargetConditionals.h>
+#import <TargetConditionals.h>
 
 #if TARGET_OS_IOS
 #import <UIKit/UIKit.h>
@@ -35,16 +35,6 @@ static NSString *const PersistenceTypeGroups = @"groups";
 
 static BOOL UnIdentifiedFlag = YES;
 static BOOL IdentifiedFlag = NO;
-
-// Internal Standard UserDefaults Keys
-static NSString *const MPDebugTrackedKey = @"MPDebugTrackedKey";
-static NSString *const MPDebugInitCountKey = @"MPDebugInitCountKey";
-static NSString *const MPSurveyShownDateKey = @"MPSurveyShownDateKey";
-static NSString *const MPDebugImplementedKey = @"MPDebugImplementedKey";
-static NSString *const MPDebugIdentifiedKey = @"MPDebugIdentifiedKey";
-static NSString *const MPDebugAliasedKey = @"MPDebugAliasedKey";
-static NSString *const MPDebugUsedPeopleKey = @"MPDebugUsedPeopleKey";
-static NSString *const MPSurveyShownCountKey = @"MPSurveyShownCountKey";
 
 #if defined(MIXPANEL_NO_AUTOMATIC_EVENTS_SUPPORT)
 @interface Mixpanel ()
@@ -88,8 +78,6 @@ static NSString *const MPSurveyShownCountKey = @"MPSurveyShownCountKey";
 @property (nonatomic, strong) NSMutableDictionary *timedEvents;
 @property (nonatomic, strong) SessionMetadata *sessionMetadata;
 
-@property (nonatomic) BOOL decideResponseCached;
-
 
 @property (nonatomic, assign) BOOL optOutStatus;
 @property (nonatomic, assign) BOOL optOutStatusNotSet;
@@ -105,7 +93,7 @@ static NSString *const MPSurveyShownCountKey = @"MPSurveyShownCountKey";
 
 - (NSString *)deviceModel;
 
-- (NSString *)defaultDistinctId;
+- (NSString *)defaultDeviceId;
 - (void)archive;
 
 // for group caching

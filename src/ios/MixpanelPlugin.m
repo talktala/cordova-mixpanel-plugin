@@ -110,7 +110,16 @@
     NSArray* arguments = command.arguments;
     NSString* token = [arguments objectAtIndex:0];
 
-    Mixpanel* mixpanelInstance = [Mixpanel sharedInstanceWithToken:token];
+    // trackAutomaticEvents defaults to YES when missing/null (matches Android's args.optBoolean(1, true))
+    BOOL trackAutomaticEvents = YES;
+    if (arguments.count > 1 && [arguments objectAtIndex:1] != nil && ![[arguments objectAtIndex:1] isKindOfClass:[NSNull class]]) {
+        id flag = [arguments objectAtIndex:1];
+        if ([flag respondsToSelector:@selector(boolValue)]) {
+            trackAutomaticEvents = [flag boolValue];
+        }
+    }
+
+    Mixpanel* mixpanelInstance = [Mixpanel sharedInstanceWithToken:token trackAutomaticEvents:trackAutomaticEvents];
     NSString* apiHost = self.commandDelegate.settings[@"mixpanelapihost"];
     if (apiHost.length > 0) {
         [mixpanelInstance setServerURL:apiHost];
